@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Baixa Tudo</title>
+<style>
+:root{color-scheme:light dark;--fundo:#e6eee9;--papel:#fbfdfb;--campo:#eff4f1;--tinta:#10261d;--suave:#52675d;--linha:#cbd8d1;--cor:#c93a17;--cor-f:#f2502b;--sobre:#fff;--ok:#157347;--trilho:#d5e0da}
+@media(prefers-color-scheme:dark){:root{--fundo:#0d1713;--papel:#15231d;--campo:#1d2f27;--tinta:#e9f3ee;--suave:#9fb5aa;--linha:#2c4238;--cor:#ff8462;--cor-f:#d9431f;--ok:#64d19a;--trilho:#294036}}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}[hidden]{display:none!important}
+body{margin:0;background:var(--fundo);color:var(--tinta);font:16px/1.5 "Segoe UI Variable Text","Segoe UI",system-ui,-apple-system,sans-serif}
+button,input,select{font:inherit;color:inherit}button{cursor:pointer}button:disabled{opacity:.5;cursor:default}
+:focus-visible{outline:3px solid var(--cor);outline-offset:2px}
+.w{max-width:820px;margin:auto;padding:20px 20px 80px}
+.topo{display:flex;justify-content:space-between;align-items:center;margin-bottom:44px}
+.marca{display:flex;gap:10px;align-items:center;font-weight:750;font-size:1.1rem}
+.marca svg{width:32px;height:32px}
+h1{font-size:clamp(2rem,6vw,3.1rem);line-height:1.05;letter-spacing:-.035em;margin:0 0 22px;font-weight:780;text-wrap:balance}
+h2{font-size:1.15rem;margin:0;letter-spacing:-.01em}
+.busca{display:flex;gap:8px;background:var(--papel);padding:8px;border-radius:18px;border:1px solid var(--linha)}
+.busca:focus-within{border-color:var(--cor)}
+.busca input{flex:1;min-width:0;border:0;background:none;padding:10px 12px;font-size:1.05rem;outline:0}
+.b{border:1px solid var(--linha);background:var(--papel);border-radius:12px;padding:9px 15px;font-weight:600}
+.b:hover:not(:disabled){border-color:var(--suave)}
+.p{background:var(--cor-f);border-color:var(--cor-f);color:var(--sobre)}.p:hover:not(:disabled){border-color:var(--cor-f);filter:brightness(1.08)}
+.g{width:100%;padding:15px;font-size:1.1rem;border-radius:15px;margin-top:22px}
+.lk{border:0;background:none;color:var(--cor);font-weight:600;padding:10px 0;text-decoration:underline;text-underline-offset:3px}
+.nota{color:var(--suave);font-size:.9rem;margin:10px 0 0}
+.msg{margin-top:14px;border-left:4px solid var(--cor-f);background:var(--papel);padding:12px 16px;border-radius:0 12px 12px 0;overflow-wrap:anywhere}
+.msg details,.t details{font-size:.82rem;color:var(--suave);margin-top:4px;overflow-wrap:anywhere}
+.cx{background:var(--papel);border:1px solid var(--linha);border-radius:20px;padding:22px;margin-top:22px}
+.vid{display:grid;grid-template-columns:200px 1fr;gap:18px;align-items:center}
+.capa{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:12px;background:var(--trilho);display:block}
+.vid h2{overflow-wrap:anywhere}
+.gr{margin-top:22px;border:0;padding:0;min-width:0}.gr>legend,.rot{font-weight:650;padding:0;margin-bottom:8px;display:block}
+.ops{display:flex;flex-wrap:wrap;gap:8px}
+.ops label{position:relative}.ops input{position:absolute;opacity:0;inset:0;width:100%;height:100%;cursor:pointer;margin:0}
+.ops span{display:block;padding:8px 15px;border-radius:11px;background:var(--campo);border:1.5px solid transparent;font-weight:600}
+.ops input:checked+span{border-color:var(--cor);color:var(--cor);background:var(--papel)}
+.ops input:focus-visible+span{outline:3px solid var(--cor);outline-offset:2px}
+.abas{display:grid;grid-template-columns:1fr 1fr;background:var(--campo);padding:5px;border-radius:15px;gap:5px}
+.abas span{text-align:center;background:none;padding:10px}.abas input:checked+span{background:var(--papel);border-color:var(--linha);color:inherit}
+.lig{display:flex;gap:12px;align-items:center;cursor:pointer;font-weight:650}
+.lig input{appearance:none;width:46px;height:27px;border-radius:20px;background:var(--suave);position:relative;flex:none;margin:0;cursor:pointer;transition:background .15s}
+.lig input:before{content:"";position:absolute;width:21px;height:21px;border-radius:50%;background:#fff;top:3px;left:3px;transition:left .15s}
+.lig input:checked{background:var(--cor-f)}.lig input:checked:before{left:22px}
+.corte{margin-top:16px;padding:18px;background:var(--campo);border-radius:15px}
+.fita{position:relative;height:46px;background:var(--trilho);border-radius:10px;overflow:hidden}
+.fita i{position:absolute;top:0;bottom:0;background:var(--cor-f);opacity:.35;min-width:3px}.fita i.at{opacity:1}
+.alcas{position:relative;height:26px;margin:4px 0 6px}
+.alcas input{position:absolute;inset:0;width:100%;margin:0;appearance:none;background:none;pointer-events:none;height:26px}
+.alcas input::-webkit-slider-thumb{appearance:none;pointer-events:auto;width:24px;height:24px;border-radius:50% 50% 50% 0;background:var(--papel);border:4px solid var(--cor-f);cursor:grab;transform:rotate(135deg)}
+.alcas input::-moz-range-thumb{pointer-events:auto;box-sizing:border-box;width:24px;height:24px;border-radius:50%;background:var(--papel);border:4px solid var(--cor-f);cursor:grab}
+.tempos{display:flex;gap:12px;flex-wrap:wrap;align-items:end}
+.tempos label{font-size:.88rem;color:var(--suave);font-weight:600}
+.tempos input{display:block;width:120px}
+.cp{border:1px solid var(--linha);background:var(--papel);border-radius:11px;padding:9px 12px;min-width:0}
+.tempos input.cp{color:var(--tinta);font-size:1.15rem;font-variant-numeric:tabular-nums;font-weight:650}
+.cp[aria-invalid=true]{border-color:var(--cor);box-shadow:0 0 0 1px var(--cor)}
+.trs{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
+.trs div{display:flex;border:1.5px solid var(--linha);border-radius:11px;background:var(--papel);font-variant-numeric:tabular-nums}
+.trs div.at{border-color:var(--cor)}.trs button{border:0;background:none;padding:9px 12px;font-weight:600}.trs button+button{padding-left:3px;color:var(--suave)}
+.li{list-style:none;margin:14px 0 0;padding:0;max-height:380px;overflow:auto;border:1px solid var(--linha);border-radius:14px}
+.li label{display:flex;gap:12px;align-items:center;padding:9px 13px;cursor:pointer}.li li+li{border-top:1px solid var(--linha)}
+.li input{width:19px;height:19px;accent-color:var(--cor-f);flex:none}.li img{width:72px;aspect-ratio:16/9;object-fit:cover;border-radius:7px;background:var(--trilho);flex:none}
+.li .n{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;line-height:1.35}
+.li .d{color:var(--suave);font-size:.88rem;font-variant-numeric:tabular-nums}
+.cab{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.t{padding:16px 0;border-top:1px solid var(--linha)}.t:first-child{border:0}
+.t .l{display:flex;gap:14px;align-items:baseline;justify-content:space-between}
+.t b{overflow-wrap:anywhere;min-width:0}.t .pc{font-size:1.35rem;font-weight:750;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.ba{height:12px;border-radius:7px;background:var(--trilho);overflow:hidden;margin:9px 0}
+.ba i{display:block;height:100%;background:var(--cor-f);border-radius:7px;transition:width .4s linear}
+.t.pronto .ba i{background:var(--ok)}.t.pronto .pc{color:var(--ok)}.t.erro .ba i,.t.cancelado .ba i{background:var(--suave)}
+.t.conv .ba i{background-image:linear-gradient(115deg,transparent 35%,#fff7 35% 65%,transparent 65%);background-size:34px 100%;animation:a .7s linear infinite}
+@keyframes a{to{background-position:34px 0}}
+.t .in{color:var(--suave);font-size:.92rem;font-variant-numeric:tabular-nums}.t.erro .in{color:var(--cor)}
+.t .l:last-of-type{align-items:center}.t .ac{display:flex;gap:14px;flex:none}
+dialog{border:1px solid var(--linha);border-radius:20px;background:var(--papel);color:var(--tinta);width:min(520px,calc(100% - 28px));padding:24px}dialog::backdrop{background:#07120dbb}
+dialog .cp{width:100%}.lin{display:flex;gap:8px}
+@media(max-width:560px){.w{padding:16px 14px 60px}.topo{margin-bottom:28px}.vid{grid-template-columns:1fr}.busca{flex-wrap:wrap}.busca input{flex-basis:100%}.busca .b{flex:1;padding:13px}.cx{padding:17px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="w">
+<header class="topo">
+  <div class="marca"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#f2502b"/><path d="M16 7v12m-5-5 5 5 5-5M9 25h14" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>Baixa Tudo</div>
+  <button class="b" id="abrirAj">Ajustes</button>
+</header>
+<main>
+  <h1>Cole o link. Leve o vídeo.</h1>
+  <form class="busca" id="busca">
+    <input id="link" aria-label="Link do vídeo" placeholder="Link do YouTube ou do Instagram" autocomplete="off" spellcheck="false" inputmode="url" enterkeyhint="search">
+    <button type="button" class="b" id="colar">Colar</button><button class="b p" id="ir">Procurar</button>
+  </form>
+  <p class="nota" id="dica">Ou, no YouTube e no Instagram, toque em Compartilhar e escolha Baixa Tudo. Vale vídeo, Short, Reel, playlist e canal.</p>
+  <div class="msg" id="erro" role="alert" hidden></div>
+
+  <form class="cx" id="painel" hidden>
+    <div id="alvo"></div>
+    <div class="gr abas ops" role="radiogroup" aria-label="O que baixar">
+      <label><input type="radio" name="modo" value="video" checked><span>Vídeo</span></label>
+      <label><input type="radio" name="modo" value="audio"><span>Só o áudio</span></label>
+    </div>
+    <fieldset class="gr"><legend>Formato</legend><div class="ops" id="formatos"></div><p class="nota" id="notaF"></p></fieldset>
+    <fieldset class="gr" id="grQ"><legend>Qualidade</legend><div class="ops" id="quals"></div></fieldset>
+    <div class="gr" id="grL"><label class="rot" for="leg">Legenda dentro do vídeo</label>
+      <select class="cp" id="leg"><option value="">Sem legenda</option><option value="pt">Português</option><option value="en">Inglês</option><option value="es">Espanhol</option></select></div>
+    <div class="gr" id="grC">
+      <label class="lig"><input type="checkbox" id="cortar"> Baixar só um trecho</label>
+      <div class="corte" id="corte" hidden>
+        <div class="trs" id="trs"></div>
+        <div class="fita" id="fita"></div>
+        <div class="alcas"><input type="range" id="r0" min="0" step="1" aria-label="Início do trecho"><input type="range" id="r1" min="0" step="1" aria-label="Fim do trecho"></div>
+        <div class="tempos">
+          <label>Começa em<input class="cp" id="t0" inputmode="numeric" autocomplete="off"></label>
+          <label>Termina em<input class="cp" id="t1" inputmode="numeric" autocomplete="off"></label>
+          <button type="button" class="b" id="mais">Adicionar outro trecho</button>
+        </div>
+        <p class="nota" id="durT" aria-live="polite"></p>
+        <a class="nota" id="conf" target="_blank" rel="noopener" hidden>Conferir o início no YouTube</a>
+        <div id="grCap" hidden><label class="rot" for="cap" style="margin-top:14px">Ou use um capítulo do vídeo</label><select class="cp" id="cap" style="max-width:100%"></select></div>
+        <label class="lig" id="lbEx" style="margin-top:16px"><input type="checkbox" id="exato" checked> Corte exato</label>
+        <p class="nota" id="ntEx">Desligado é mais rápido, mas o vídeo pode começar alguns segundos antes.</p>
+      </div>
+    </div>
+    <button class="b p g" id="baixar">Baixar</button>
+  </form>
+
+  <section class="cx" id="cxFila" hidden>
+    <div class="cab"><h2>Downloads</h2><button class="b" id="limpar">Limpar lista</button></div>
+    <div id="fila" style="margin-top:8px"></div>
+    <p class="nota">Os vídeos vão para a Galeria e os áudios para a pasta Música, sempre em “Baixa Tudo”.</p>
+  </section>
+</main>
+</div>
+
+<dialog id="aj" aria-labelledby="ajT">
+  <h2 id="ajT">Ajustes</h2>
+  <div class="gr"><b class="rot">Instagram</b><p class="nota" id="igT" style="margin-top:0"></p><button class="b" id="ig" style="margin-top:10px"></button></div>
+  <div class="gr"><b class="rot">Motor de download</b><p class="nota" id="verT" style="margin-top:0" aria-live="polite"></p><button class="b" id="atu" style="margin-top:10px">Atualizar</button></div>
+  <div class="msg" id="ajE" role="alert" hidden></div>
+  <button class="b g" id="ajX">Fechar</button>
+</dialog>
+
+<script>
+const $=i=>document.getElementById(i);
+const FORM={video:[['mp4','MP4','Abre em qualquer celular, TV ou computador. Acima de 1080p, aparelhos antigos podem não abrir.'],['mkv','MKV','Guarda a melhor qualidade que o site tiver.'],['webm','WebM','Formato da web. Pode demorar se precisar converter.'],['mov','MOV','Bom para editar em Mac e iPhone. No YouTube, costuma ir só até 1080p.']],
+audio:[['mp3','MP3','Toca em tudo.'],['m4a','M4A','Boa qualidade em arquivo menor.'],['opus','Opus','O mais leve para a mesma qualidade.'],['flac','FLAC','Arquivo grande. Não melhora o som original.'],['wav','WAV','Para edição. Arquivo grande, sem melhorar o som original.'],['original','Original','Sem converter: exatamente o áudio do site.']]};
+let itens=[],lista=false,trechos=[],at=0,dur=0,config={},buscando=0;
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const modo=()=>document.querySelector('[name=modo]:checked').value,val=n=>document.querySelector(`[name=${n}]:checked`)?.value;
+const rel=s=>{s=Math.max(0,Math.round(s*10)/10);const h=Math.floor(s/3600),m=Math.floor(s%3600/60),x=Math.round((s%60)*10)/10,p=n=>String(n).padStart(2,'0');const ss=(x<10?'0':'')+String(x).replace('.',',');return h?`${h}:${p(m)}:${ss}`:`${m}:${ss}`};
+// Aceita 90, 1:30, 1:02:30 e 1:30,5
+const lerT=t=>{const p=t.trim().replace(',','.').split(':');if(!p.length||p.length>3||p.some(x=>!/^\d+(\.\d+)?$/.test(x)))return NaN;return p.reduce((a,x)=>a*60+ +x,0)};
+const tam=b=>b>=1e9?(b/1e9).toFixed(2).replace('.',',')+' GB':b>=1e6?(b/1e6).toFixed(1).replace('.',',')+' MB':Math.max(1,Math.round(b/1e3))+' KB';
+
+const espera={};let seq=0;
+function api(r,d){return new Promise((ok,no)=>{const i=++seq;espera[i]=[ok,no];Ponte.chamar(i,r,JSON.stringify(d||{}))})}
+window.resposta=(i,deu,j)=>{const p=espera[i];delete espera[i];p&&p[deu?0:1](j)};
+function mostraErro(e,el=$('erro')){el.hidden=!e;if(e)el.innerHTML=esc(e.erro||'Algo deu errado.')+(e.detalhe?`<details><summary>Detalhe técnico</summary>${esc(e.detalhe)}</details>`:'')}
+
+$('busca').onsubmit=e=>{e.preventDefault();const u=[...new Set($('link').value.split(/[\s,]+(?=https?:|www\.|$)/).filter(Boolean).map(x=>/^https?:/i.test(x)?x:'https://'+x))];if(u.length)procurar(u);else $('link').focus()};
+window.receberLink=u=>{if($('aj').open)$('aj').close();$('link').value=u;scrollTo(0,0);procurar([u])};
+window.voltar=()=>{if(!$('aj').open)return false;$('aj').close();return true};
+$('colar').onclick=async()=>{const{texto}=await api('colar');if(!texto)return mostraErro({erro:'Não há nenhum link copiado.'});$('link').value=texto;$('busca').requestSubmit()};
+$('link').addEventListener('paste',()=>setTimeout(()=>{if(/^https?:\/\/\S+$/.test($('link').value.trim()))$('busca').requestSubmit()}));
+async function procurar(urls,inteira){
+  const vez=++buscando;mostraErro();$('painel').hidden=true;$('ir').disabled=true;$('ir').textContent='Procurando…';
+  try{
+    if(urls.length==1){const r=await api('analisar',{url:urls[0],lista_inteira:inteira});if(vez!=buscando)return;montar(r,urls[0],inteira)}
+    else{const rs=[],er=[];for(const[n,u]of urls.entries()){$('ir').textContent=`${n+1} de ${urls.length}…`;try{rs.push(await api('analisar',{url:u}))}catch(e){er.push(u+': '+e.erro)}}
+      const j=rs.flatMap(r=>r.itens);if(!j.length)throw{erro:'Nenhum link funcionou.',detalhe:er.join(' | ')};montar({lista:true,titulo:'Vários links',itens:j});if(er.length)mostraErro({erro:`${er.length} link(s) não funcionaram.`,detalhe:er.join(' | ')})}
+  }catch(e){mostraErro(e)}finally{if(vez==buscando){$('ir').disabled=false;$('ir').textContent='Procurar'}}
+}
+function montar(r,url,inteira){
+  itens=r.itens;lista=r.lista;const v=itens[0];dur=lista?0:Math.floor(v.duracao||0);
+  if(lista){
+    $('alvo').innerHTML=`<div class="cab"><h2>${esc(r.titulo)}</h2><button type="button" class="lk" id="todos"></button></div>${r.cortada?'<p class="nota">Lista muito longa: mostrando os primeiros 1000.</p>':''}<ul class="li">${itens.map((i,n)=>`<li><label><input type="checkbox" data-n="${n}" checked>${i.capa?`<img src="${esc(i.capa)}" alt="" loading="lazy" referrerpolicy="no-referrer">`:''}<span class="n">${esc(i.titulo)}</span><span class="d">${i.duracao?rel(Math.round(i.duracao)):''}</span></label></li>`).join('')}</ul>`;
+    $('alvo').querySelectorAll('img').forEach(i=>i.onerror=()=>i.style.visibility='hidden');
+    $('todos').onclick=()=>{const c=[...$('alvo').querySelectorAll('[data-n]')],m=!c.every(x=>x.checked);c.forEach(x=>x.checked=m);contar()};
+    $('alvo').querySelector('ul').onchange=contar;
+  }else{
+    const pl=!inteira&&/[?&]v=.*[?&]list=|[?&]list=.*[?&]v=/.test(url);
+    $('alvo').innerHTML=`<div class="vid">${v.capa?`<img class="capa" src="${esc(v.capa)}" alt="">`:'<div class="capa"></div>'}<div><h2>${esc(v.titulo)}</h2><p class="nota">${[esc(v.autor),v.duracao&&rel(Math.round(v.duracao)),v.ao_vivo&&'Ao vivo'].filter(Boolean).join(' · ')}</p>${pl?'<button type="button" class="lk" id="pl">Baixar a playlist inteira</button>':''}</div></div>`;
+    if(pl)$('pl').onclick=()=>procurar([url],true);
+  }
+  $('grC').hidden=dur<2;$('cortar').checked=false;trechos=[{inicio:0,fim:dur}];at=0;
+  $('r0').max=$('r1').max=dur;
+  const c=v.capitulos||[];$('grCap').hidden=lista||!c.length;
+  $('cap').innerHTML='<option value="">Escolher capítulo</option>'+c.map((x,n)=>`<option value="${n}">${rel(Math.round(x.inicio))} · ${esc(x.titulo)}</option>`).join('');
+  opcoes();$('painel').hidden=false;$('painel').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'nearest'});
+}
+const radios=(n,l,m)=>l.map(([v,t])=>`<label><input type="radio" name="${n}" value="${v}" ${v==m?'checked':''}><span>${t}</span></label>`).join('');
+function opcoes(){
+  const m=modo(),fs=FORM[m];let f=val('formato');if(!fs.some(x=>x[0]==f))f=fs[0][0];
+  $('formatos').innerHTML=radios('formato',fs,f);$('notaF').textContent=fs.find(x=>x[0]==f)[2];
+  if(m=='video'){const q=(!lista&&itens[0].qualidades?.length)?itens[0].qualidades:[2160,1440,1080,720,480,360];
+    const ant=val('q');$('quals').innerHTML=radios('q',[['','A melhor'],...q.map(x=>[x,x>=2160&&x<4320?`${x}p (4K)`:x+'p'])],q.includes(+ant)?ant:'');$('grQ').hidden=false}
+  else{$('grQ').hidden=!['mp3','m4a','opus'].includes(f);const ant=val('q');$('quals').innerHTML=radios('q',[['','A melhor'],['320','320 kbps'],['192','192 kbps'],['128','128 kbps']],['320','192','128'].includes(ant)?ant:'')}
+  corte();
+}
+document.querySelectorAll('[name=modo]').forEach(x=>x.onchange=opcoes);$('formatos').onchange=opcoes;$('cortar').onchange=corte;
+function contar(){const n=$('alvo').querySelectorAll('[data-n]:checked').length,t=itens.length;$('todos').textContent=n==t?'Desmarcar todos':'Marcar todos';$('baixar').disabled=!n;$('baixar').textContent=n?`Baixar ${n} ${n>1?'itens':'item'}`:'Escolha pelo menos um'}
+
+/* ---------- Trechos ---------- */
+function corte(){
+  const lig=$('cortar').checked&&!$('grC').hidden,v=modo()=='video';$('corte').hidden=!lig;
+  $('grL').hidden=!v||lig||val('formato')=='mov';$('lbEx').hidden=$('ntEx').hidden=!v;
+  if(lista)return contar();
+  $('baixar').disabled=false;$('baixar').textContent=!lig?(v?'Baixar vídeo':'Baixar áudio'):trechos.length>1?`Baixar ${trechos.length} trechos`:'Baixar trecho';
+  if(!lig)return;
+  const t=trechos[at];
+  $('r0').value=t.inicio;$('r1').value=t.fim;$('r0').style.zIndex=t.inicio>dur/2?2:1;$('r1').style.zIndex=1;
+  $('r0').setAttribute('aria-valuetext',rel(t.inicio));$('r1').setAttribute('aria-valuetext',rel(t.fim));
+  for(const[i,x]of[['t0',t.inicio],['t1',t.fim]]){if(document.activeElement!=$(i))$(i).value=rel(x);$(i).removeAttribute('aria-invalid')}
+  $('fita').innerHTML=trechos.map((x,n)=>`<i class="${n==at?'at':''}" style="left:${x.inicio/dur*100}%;width:${(x.fim-x.inicio)/dur*100}%"></i>`).join('');
+  $('trs').hidden=trechos.length<2;$('trs').innerHTML=trechos.map((x,n)=>`<div class="${n==at?'at':''}"><button type="button" data-s="${n}" aria-pressed="${n==at}">${rel(x.inicio)} a ${rel(x.fim)}</button><button type="button" data-x="${n}" aria-label="Tirar o trecho ${n+1}">×</button></div>`).join('');
+  $('durT').textContent=`Trecho de ${rel(t.fim-t.inicio)}, em um vídeo de ${rel(dur)}.`;
+  const yt=itens[0].site=='Youtube';$('conf').hidden=!yt;if(yt)$('conf').href=`https://www.youtube.com/watch?v=${encodeURIComponent(itens[0].id)}&t=${Math.floor(t.inicio)}s`;
+}
+$('r0').oninput=()=>{const t=trechos[at];t.inicio=Math.min(+$('r0').value,Math.max(0,t.fim-1));corte()};
+$('r1').oninput=()=>{const t=trechos[at];t.fim=Math.max(+$('r1').value,Math.min(dur,t.inicio+1));corte()};
+function digitado(){
+  const a=lerT($('t0').value),b=lerT($('t1').value),oa=a>=0&&a<dur,ob=b>0&&b<=dur&&(!oa||b>a);
+  $('t0').setAttribute('aria-invalid',!oa);$('t1').setAttribute('aria-invalid',!ob);
+  if(oa&&ob){Object.assign(trechos[at],{inicio:a,fim:b});corte();return true}
+  $('durT').textContent=`Use minutos e segundos, como 1:30, com o fim depois do início e até ${rel(dur)}.`;return false;
+}
+for(const i of['t0','t1']){$(i).oninput=digitado;$(i).onblur=()=>{if($('t0').getAttribute('aria-invalid')!='true'&&$('t1').getAttribute('aria-invalid')!='true')corte()}}
+$('mais').onclick=()=>{if(!digitado())return;const f=trechos[at].fim,i=f<dur-1?f:0;trechos.push({inicio:i,fim:Math.min(dur,i+Math.max(1,Math.min(60,dur/10|0)))});at=trechos.length-1;corte();$('t0').focus();$('t0').select()};
+$('trs').onclick=e=>{const d=e.target.dataset;if(d.s)at=+d.s;else if(d.x){trechos.splice(+d.x,1);at=Math.min(at,trechos.length-1)}else return;corte()};
+$('cap').onchange=()=>{const c=itens[0].capitulos[$('cap').value];if(c){trechos[at]={inicio:c.inicio,fim:Math.min(c.fim,dur)};corte()}};
+
+$('painel').onsubmit=async e=>{
+  e.preventDefault();mostraErro();const m=modo(),cort=!$('corte').hidden;if(cort&&!digitado())return $('t0').focus();
+  const esc_=lista?[...$('alvo').querySelectorAll('[data-n]:checked')].map(x=>itens[x.dataset.n]):itens,q=+val('q')||null;
+  $('baixar').disabled=true;
+  try{await api('baixar',{itens:esc_.map(({url,indice,titulo})=>({url,indice,titulo})),modo:m,formato:val('formato'),qualidade:m=='video'?q:null,bitrate:m=='audio'?q:null,legenda:$('grL').hidden?null:$('leg').value,trechos:cort?trechos:[],corte_exato:$('exato').checked});await atualizar();$('cxFila').scrollIntoView({behavior:'smooth',block:'nearest'})}
+  catch(e){mostraErro(e);$('erro').scrollIntoView({block:'center'})}finally{$('baixar').disabled=false}
+};
+
+/* ---------- Fila ---------- */
+function linhaInfo(t){
+  if(t.estado=='pronto')return[t.formato=='original'?'Áudio original':t.formato.toUpperCase(),t.arquivos.length>1&&t.arquivos.length+' arquivos',tam(t.tamanho)].filter(Boolean).join(' · ');
+  if(t.estado!='baixando')return t.etapa;
+  return[t.etapa,t.baixado&&(t.total?`${tam(t.baixado)} de ${tam(t.total)}`:tam(t.baixado)),t.velocidade&&tam(t.velocidade)+'/s',t.restante!=null&&!t.convertendo&&'faltam '+rel(Math.round(t.restante))].filter(Boolean).join(' · ');
+}
+function desenhar(ts){
+  $('cxFila').hidden=!ts.length;const f=$('fila'),vivos=new Set(ts.map(t=>t.id));
+  [...f.children].forEach(x=>vivos.has(x.dataset.id)||x.remove());
+  ts.forEach((t,n)=>{
+    let el=f.querySelector(`[data-id="${t.id}"]`);
+    if(!el){el=document.createElement('div');el.dataset.id=t.id;el.innerHTML='<div class="l"><b></b><span class="pc"></span></div><div class="ba" role="progressbar" aria-valuemin="0" aria-valuemax="100"><i></i></div><div class="l"><span class="in"></span><span class="ac"></span></div><div class="de"></div>'}
+    if(f.children[n]!=el)f.insertBefore(el,f.children[n]||null);
+    el.className=`t ${t.estado} ${t.estado=='baixando'&&t.convertendo?'conv':''}`;const q=s=>el.querySelector(s);
+    q('b').textContent=t.titulo+(t.trechos?t.trechos>1?` (${t.trechos} trechos)`:' (trecho)':'');q('.pc').textContent=Math.floor(t.pct)+'%';q('.ba i').style.width=t.pct+'%';q('.ba').setAttribute('aria-valuenow',Math.floor(t.pct));q('.ba').setAttribute('aria-label',t.titulo);q('.in').textContent=linhaInfo(t);
+    if(el.dataset.e!=t.estado){el.dataset.e=t.estado;const b=(a,x)=>`<button class="lk" data-a="${a}">${x}</button>`;q('.ac').innerHTML=['fila','baixando'].includes(t.estado)?b('cancelar','Cancelar'):t.estado=='pronto'?b('abrir','Abrir')+b('compartilhar','Compartilhar'):b('repetir','Tentar de novo');q('.de').innerHTML=t.detalhe?`<details><summary>Detalhe técnico</summary>${esc(t.detalhe)}</details>`:''}
+  });
+}
+$('fila').onclick=async e=>{const a=e.target.dataset.a;if(!a)return;try{await api('tarefa',{acao:a,id:e.target.closest('.t').dataset.id});await atualizar()}catch(x){mostraErro(x)}};
+$('limpar').onclick=async()=>{try{await api('tarefa',{acao:'limpar'});await atualizar()}catch(x){mostraErro(x)}};
+async function atualizar(){const r=await api('estado');config=r.config;desenhar(r.tarefas);if($('aj').open&&!$('atu').disabled&&$('ig').textContent[0]!=(config.instagram?'S':'E'))ajustes();return r.tarefas.some(t=>['fila','baixando'].includes(t.estado))}
+(async function laco(){let v=false;try{v=await atualizar()}catch{}setTimeout(laco,v?500:2000)})();
+
+/* ---------- Ajustes ---------- */
+function ajustes(){$('igT').textContent=config.instagram?'Você está conectado. O app usa sua conta só para abrir os posts que você pedir.':'Muitos posts só abrem com login. Você entra na página do próprio Instagram, e a senha não passa pelo app. Se for baixar muita coisa, prefira uma conta secundária: o Instagram pode bloquear contas com uso automático.';$('ig').textContent=config.instagram?'Sair da conta':'Entrar no Instagram';$('verT').textContent=`yt-dlp ${config.versao||'…'}. Ele se atualiza sozinho uma vez por dia.`}
+$('abrirAj').onclick=()=>{mostraErro(null,$('ajE'));ajustes();$('aj').showModal()};
+$('ajX').onclick=()=>$('aj').close();
+$('ig').onclick=async()=>{await api(config.instagram?'sair':'entrar');config=(await api('estado')).config;ajustes()};
+$('atu').onclick=async()=>{$('atu').disabled=true;$('verT').textContent='Procurando atualização…';mostraErro(null,$('ajE'));try{const r=await api('atualizar');config.versao=r.versao;$('verT').textContent=r.nova?`Atualizado para ${r.versao}.`:`Você já tem a versão mais nova (${r.versao}).`}catch(e){ajustes();mostraErro(e,$('ajE'))}finally{$('atu').disabled=false}};
+</script>
+</body>
+</html>

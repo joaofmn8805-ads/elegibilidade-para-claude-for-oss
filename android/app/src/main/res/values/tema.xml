@@ -1,0 +1,14 @@
+<resources>
+    <color name="fundo">#E6EEE9</color>
+    <bool name="barra_clara">true</bool>
+    <style name="Tema" parent="android:Theme.DeviceDefault.DayNight">
+        <item name="android:windowNoTitle">true</item>
+        <item name="android:windowActionBar">false</item>
+        <item name="android:windowBackground">@color/fundo</item>
+        <item name="android:statusBarColor">@color/fundo</item>
+        <item name="android:navigationBarColor">@color/fundo</item>
+        <item name="android:windowLightStatusBar">@bool/barra_clara</item>
+        <item name="android:windowLightNavigationBar">@bool/barra_clara</item>
+    </style>
+    <style name="TemaLogin" parent="android:Theme.DeviceDefault.DayNight" />
+</resources>

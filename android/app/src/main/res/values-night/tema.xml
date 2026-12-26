@@ -1,0 +1,4 @@
+<resources>
+    <color name="fundo">#0D1713</color>
+    <bool name="barra_clara">false</bool>
+</resources>
