@@ -50,6 +50,17 @@ class FluxoTest {
         assertTrue(Motor.versao.orEmpty(), Motor.versao.orEmpty().startsWith("20"))
     }
 
+    @Test fun a_analisa_e_baixa_com_login() {
+        Motor.cookies.writeText("# Netscape HTTP Cookie File\n.instagram.com\tTRUE\t/\tTRUE\t4102444800\tsessionid\tteste%3A1\n")
+        try {
+            assertEquals("analise", Motor.analisar(JSONObject().put("url", url)).getString("tipo"))
+            conferir(baixar("audio", "m4a"), "Music")
+        } finally {
+            Motor.cookies.delete()
+        }
+        assertTrue(ctx.cacheDir.list()!!.none { it.startsWith("cookies") })
+    }
+
     @Test fun b_video() = conferir(baixar("video", "mp4"), "Movies")
     @Test fun c_audio() = conferir(baixar("audio", "mp3"), "Music")
 

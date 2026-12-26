@@ -93,7 +93,7 @@ object Motor {
     /** Cada processo usa a própria cópia, porque o yt-dlp regrava o arquivo ao terminar. */
     fun comCookies(pedido: JSONObject, bloco: (JSONObject) -> JSONObject?): JSONObject? {
         if (!cookies.exists()) return bloco(pedido)
-        val copia = File.createTempFile("ck", null, ctx.cacheDir)
+        val copia = File.createTempFile("cookies", null, ctx.cacheDir)
         try {
             cookies.copyTo(copia, overwrite = true)
             return bloco(pedido.put("cookies", copia.path))
