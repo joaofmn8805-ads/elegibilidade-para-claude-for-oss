@@ -15,7 +15,7 @@ App para Android que baixa vídeos e áudios do YouTube e do Instagram, com yt-d
 
 Precisa de Android 10 ou mais novo.
 
-1. No celular, abra **Releases** e baixe o `baixa-tudo.apk`. Se ele não instalar, use o `baixa-tudo-celular-antigo.apk`.
+1. No celular, abra o [site de download](https://joaofmn8805-ads.github.io/elegibilidade-para-claude-for-oss/) e baixe o `baixa-tudo.apk`. Se ele não instalar, use o `baixa-tudo-celular-antigo.apk`.
 2. Abra o arquivo e permita instalar apps dessa fonte. O Android avisa que o app não veio da Play Store.
 
 ## O que ele não faz
@@ -35,6 +35,8 @@ cd android && ./gradlew assembleRelease
 ```
 
 Os APKs saem em `android/app/build/outputs/apk/release/`. Para que uma versão nova instale por cima da antiga, assine sempre com a mesma chave: ponha o `.jks` na pasta `android/` e crie `android/chave.properties` com `arquivo=`, `senha=` e `apelido=`. Os dois ficam fora do Git.
+
+O site e os APKs prontos ficam na ramificação `gh-pages`.
 
 ## Por dentro
 
